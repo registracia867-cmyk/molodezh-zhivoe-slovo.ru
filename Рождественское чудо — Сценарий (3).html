@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="sepia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Рождественское чудо — Сценарий</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.84);
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-direction: #475569;
+      --bg-direction: #f1f5f9;
+      --highlight-bg: #eef2ff;
+      --highlight-border: #6366f1;
+      --pulse-color: rgba(99, 102, 241, 0.45);
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --mark-bg: #fef08a;
+      --mark-text: #713f12;
+      --snow-color: 148, 163, 184;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="sepia"] {
+      --bg-page: #f5eedc;
+      --bg-surface: #fcf8ee;
+      --bg-elevated: #ece1c6;
+      --bg-glass: rgba(252, 248, 238, 0.86);
+      --border-color: #dfd0ae;
+      --text-main: #35291c;
+      --text-muted: #7c6951;
+      --text-direction: #6b5943;
+      --bg-direction: #efe5cc;
+      --highlight-bg: #f6e7c4;
+      --highlight-border: #b45309;
+      --pulse-color: rgba(180, 83, 9, 0.4);
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.14);
+      --mark-bg: #fde047;
+      --mark-text: #451a03;
+      --snow-color: 168, 146, 114;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b0f19;
+      --bg-surface: #131a29;
+      --bg-elevated: #1d263b;
+      --bg-glass: rgba(19, 26, 41, 0.84);
+      --border-color: #26324d;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-direction: #94a3b8;
+      --bg-direction: #192235;
+      --highlight-bg: rgba(99, 102, 241, 0.16);
+      --highlight-border: #818cf8;
+      --pulse-color: rgba(129, 140, 248, 0.5);
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.18);
+      --mark-bg: #ca8a04;
+      --mark-text: #ffffff;
+      --snow-color: 226, 232, 240;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .elevated {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: var(--border-color);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .text-muted { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-color); }
+    .accent-bg { background-color: var(--accent); color: #ffffff; }
+    .accent-text { color: var(--accent); }
+    .accent-soft { background-color: var(--accent-soft); color: var(--accent); }
+
+    /* Delicate Snow Canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.5s ease;
+    }
+
+    /* Slide-down Search Drawer under Header */
+    .search-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.32s var(--spring), opacity 0.25s ease;
+    }
+    .search-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .search-collapse > div {
+      overflow: hidden;
+    }
+
+    /* Line Cards & Scroll Reveal */
+    .line-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition: transform 0.2s var(--spring), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.3s ease, opacity 0.45s var(--spring);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .line-card.is-mine {
+      background-color: var(--highlight-bg);
+      border-color: var(--highlight-border);
+      border-left-width: 4px;
+    }
+
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 0 0 var(--pulse-color); transform: scale(1); }
+      35% { box-shadow: 0 0 0 7px var(--pulse-color); transform: scale(1.012); }
+      100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+    }
+
+    .line-card.pulse-active {
+      animation: highlightPulse 0.9s var(--spring);
+    }
+
+    .direction-card {
+      background-color: var(--bg-direction);
+      color: var(--text-direction);
+      border: 1px dashed var(--border-color);
+    }
+
+    /* Memory Mode Smooth Blur */
+    .line-text {
+      transition: filter 0.32s var(--spring), opacity 0.25s ease;
+    }
+    .memory-blur {
+      filter: blur(7px);
+      opacity: 0.72;
+      user-select: none;
+      cursor: pointer;
+    }
+    .memory-blur:hover {
+      filter: blur(4.5px);
+    }
+
+    mark.search-hit {
+      background-color: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    /* Spring Overlays: Drawer & Bottom Sheets */
+    .overlay-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .overlay-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-left {
+      transform: translateX(-100%);
+      transition: transform 0.38s var(--spring);
+    }
+    .overlay-backdrop.is-open .drawer-left {
+      transform: translateX(0);
+    }
+
+    .bottom-sheet {
+      transform: translateY(100%);
+      transition: transform 0.38s var(--spring);
+    }
+    .overlay-backdrop.is-open .bottom-sheet {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      .bottom-sheet {
+        transform: translateY(20px) scale(0.97);
+        opacity: 0;
+        transition: transform 0.32s var(--spring), opacity 0.25s ease;
+      }
+      .overlay-backdrop.is-open .bottom-sheet {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Floating Dock Mode Switch */
+    .dock-panel {
+      transition: opacity 0.22s ease, transform 0.28s var(--spring);
+    }
+
+    /* Back to Top Animation */
+    #backToTopBtn {
+      opacity: 0;
+      transform: translateY(12px) scale(0.9);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--spring);
+    }
+    #backToTopBtn.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen pb-24 antialiased">
+
+  <!-- Delicate Christmas Snow Canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- ULTRA-COMPACT SINGLE-ROW STICKY HEADER (~52px) -->
+  <header class="sticky top-0 z-40 glass border-b">
+    <div class="max-w-3xl mx-auto px-2.5 sm:px-4 h-[52px] flex items-center justify-between gap-2">
+      <!-- Left: Scenes Menu + Role Pill -->
+      <div class="flex items-center gap-1.5 min-w-0">
+        <button id="openScenesBtn" type="button" title="Сцены" aria-label="Открыть список сцен"
+          class="w-9 h-9 rounded-xl elevated flex items-center justify-center shrink-0 active:scale-90 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+
+        <button id="openRolesBtn" type="button" title="Выбрать роль"
+          class="h-9 px-3 rounded-xl elevated border border-theme flex items-center gap-2 min-w-0 max-w-[175px] sm:max-w-[230px] active:scale-95 transition-transform text-xs sm:text-sm font-semibold">
+          <span id="rolePillDot" class="w-2.5 h-2.5 rounded-full shrink-0 bg-slate-400"></span>
+          <span id="rolePillLabel" class="truncate">Роль</span>
+          <svg class="w-3.5 h-3.5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Right: Search + Actors + Settings -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="toggleSearchBtn" type="button" title="Поиск по тексту" aria-label="Поиск"
+          class="w-9 h-9 rounded-xl elevated flex items-center justify-center active:scale-90 transition-transform">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </button>
+
+        <button id="openActorsBtn" type="button" title="Таблица актёров" aria-label="Актёры"
+          class="w-9 h-9 rounded-xl elevated flex items-center justify-center active:scale-90 transition-transform">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+
+        <button id="openSettingsBtn" type="button" title="Настройки чтения" aria-label="Настройки"
+          class="w-9 h-9 rounded-xl elevated flex items-center justify-center active:scale-90 transition-transform">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Bar (Hidden by default) -->
+    <div id="searchDrawer" class="search-collapse border-t border-theme/60">
+      <div>
+        <div class="max-w-3xl mx-auto px-3 py-2 flex items-center gap-2">
+          <div class="relative flex-1">
+            <input id="searchInput" type="text" placeholder="Поиск по словам сценария..."
+              class="w-full pl-3.5 pr-20 py-1.5 text-sm rounded-xl elevated border border-theme focus:outline-none focus:ring-2 focus:ring-amber-500/30" />
+            <div id="searchStatus" class="hidden absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              <span id="searchCount" class="text-[11px] font-semibold text-muted tabular-nums"></span>
+              <button id="clearSearchBtn" type="button" class="p-1 rounded-lg hover:bg-black/10 text-muted">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button id="closeSearchBtn" type="button" class="text-xs font-medium text-muted px-2 py-1.5 rounded-lg hover:opacity-75">
+            Готово
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thin Animated Reading Progress Bar along bottom edge of header -->
+    <div class="h-[2.5px] w-full bg-transparent overflow-hidden">
+      <div id="progressBar" class="h-full accent-bg transition-all duration-100 ease-out" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- MAIN SCRIPT CONTENT (>82% viewport height available for reading) -->
+  <main class="relative z-10 max-w-3xl mx-auto px-3 sm:px-5 pt-4 pb-8">
+    <!-- Subtle Title Block inside flow (scrolls away immediately) -->
+    <div class="mb-5 flex items-baseline justify-between gap-2 px-1">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Рождественское чудо</h1>
+        <p class="text-xs text-muted">Сценарий спектакля · SFT Christmas Play 2025</p>
+      </div>
+      <span id="activeModeTag" class="hidden text-[11px] font-semibold px-2.5 py-1 rounded-full accent-soft shrink-0"></span>
+    </div>
+
+    <!-- Script Container -->
+    <div id="scriptContainer" class="space-y-7"></div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 surface rounded-2xl border border-theme">
+      <p class="text-base font-semibold mb-1">Ничего не найдено</p>
+      <p class="text-xs sm:text-sm text-muted">Попробуйте изменить запрос или переключить режим отображения.</p>
+    </div>
+  </main>
+
+  <!-- BACK TO TOP BUTTON (Positioned neatly above Floating Dock) -->
+  <button id="backToTopBtn" type="button" title="Наверх" aria-label="Наверх"
+    class="fixed bottom-[72px] right-3.5 z-30 w-10 h-10 rounded-full glass border border-theme shadow-md flex items-center justify-center active:scale-90">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- COMPACT FLOATING BOTTOM DOCK (~50px) -->
+  <div class="fixed bottom-3 left-3 right-3 z-30 pointer-events-none flex justify-center">
+    <div class="pointer-events-auto glass border border-theme shadow-lg rounded-2xl h-[50px] px-2 flex items-center justify-between gap-1.5 max-w-lg w-full">
+
+      <!-- DOCK MODE 1: No Role Selected (Default) -->
+      <div id="dockNoRole" class="dock-panel w-full flex items-center justify-between gap-2 px-1">
+        <button id="dockSelectRolePrompt" type="button"
+          class="text-xs font-medium text-muted hover:opacity-80 flex items-center gap-1.5 truncate active:scale-95 transition-transform">
+          <span>✨ Выберите роль для репетиции</span>
+        </button>
+        <button id="openTeleprompterFromIdleBtn" type="button"
+          class="h-8 px-3 rounded-xl accent-bg text-xs font-semibold flex items-center gap-1.5 shrink-0 active:scale-95 transition-transform shadow-sm">
+          <span>▶</span>
+          <span>Автопрокрутка</span>
+        </button>
+      </div>
+
+      <!-- DOCK MODE 2: Role Selected (Rehearsal Controls in 1 neat row) -->
+      <div id="dockRehearsal" class="dock-panel hidden w-full flex items-center justify-between gap-1">
+        <!-- Line Navigation: ← 1 / 41 → -->
+        <div class="flex items-center gap-0.5 rounded-xl elevated p-0.5 shrink-0">
+          <button id="prevLineBtn" type="button" title="Предыдущая реплика" aria-label="Предыдущая"
+            class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold active:scale-90 transition-transform hover:bg-black/5">
+            ←
+          </button>
+          <span id="lineCounter" class="px-1.5 text-xs font-semibold tabular-nums min-w-[46px] text-center">0 / 0</span>
+          <button id="nextLineBtn" type="button" title="Следующая реплика" aria-label="Следующая"
+            class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold active:scale-90 transition-transform hover:bg-black/5">
+            →
+          </button>
+        </div>
+
+        <!-- Quick Tools: Memory + Mode Cycle + Teleprompter -->
+        <div class="flex items-center gap-1 shrink-0">
+          <!-- Memory Mode Toggle -->
+          <button id="memoryModeBtn" type="button" title="Тренировка памяти (скрыть мои слова)" aria-label="Тренировка памяти"
+            class="h-8 px-2.5 rounded-xl elevated border border-theme flex items-center gap-1 text-xs font-semibold active:scale-90 transition-all">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+            <span class="hidden sm:inline">Память</span>
+          </button>
+
+          <!-- View Mode Cycle Button -->
+          <button id="cycleModeBtn" type="button" title="Режим: Все / Подсказка / Мои"
+            class="h-8 px-2.5 rounded-xl elevated border border-theme text-xs font-semibold active:scale-90 transition-all">
+            <span id="cycleModeLabel">Все</span>
+          </button>
+
+          <!-- Switch to Teleprompter -->
+          <button id="openTeleprompterFromRehearsalBtn" type="button" title="Автопрокрутка" aria-label="Автопрокрутка"
+            class="w-8 h-8 rounded-xl accent-bg flex items-center justify-center text-xs active:scale-90 transition-transform shadow-sm">
+            ▶
+          </button>
+        </div>
+      </div>
+
+      <!-- DOCK MODE 3: Teleprompter Active -->
+      <div id="dockTeleprompter" class="dock-panel hidden w-full flex items-center justify-between gap-2 px-0.5">
+        <button id="teleprompterBackBtn" type="button" title="Назад" aria-label="Закрыть телесуфлёр"
+          class="w-8 h-8 rounded-xl elevated flex items-center justify-center text-sm font-bold shrink-0 active:scale-90 transition-transform">
+          ✕
+        </button>
+
+        <button id="teleprompterPlayPauseBtn" type="button"
+          class="h-8 px-3 rounded-xl accent-bg text-xs font-semibold flex items-center gap-1.5 shrink-0 active:scale-95 transition-transform">
+          <span id="tpIcon">⏸</span>
+          <span id="tpLabel">Пауза</span>
+        </button>
+
+        <div class="flex items-center gap-2 flex-1 min-w-0 pr-1">
+          <span class="text-[11px] text-muted font-medium shrink-0">Скор.</span>
+          <input id="speedSlider" type="range" min="10" max="110" value="32"
+            class="w-full accent-amber-600 cursor-pointer h-1.5 rounded-lg" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER DRAWER: SCENES                                             -->
+  <!-- ===================================================================== -->
+  <div id="scenesOverlay" class="overlay-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-[3px] flex">
+    <aside class="drawer-left w-80 max-w-[84vw] h-full surface border-r border-theme shadow-2xl flex flex-col">
+      <div class="px-4 py-3.5 border-b border-theme flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-base">Сцены спектакля</h2>
+          <p class="text-[11px] text-muted">11 сцен · быстрый переход</p>
+        </div>
+        <button id="closeScenesBtn" type="button" class="w-8 h-8 rounded-xl elevated flex items-center justify-center active:scale-90">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav id="scenesList" class="p-2.5 space-y-1 overflow-y-auto flex-1"></nav>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM SHEET / MODAL: ROLE PICKER                                     -->
+  <!-- ===================================================================== -->
+  <div id="rolesOverlay" class="overlay-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-[3px] flex items-end sm:items-center justify-center sm:p-4">
+    <div class="bottom-sheet surface border-t sm:border border-theme rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden">
+      <div class="w-10 h-1 rounded-full bg-slate-400/40 mx-auto mt-2.5 sm:hidden"></div>
+      <div class="px-4 py-3 border-b border-theme flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-base">Выберите роль</h2>
+          <p class="text-xs text-muted">Можно отметить несколько ролей сразу</p>
+        </div>
+        <button id="closeRolesBtn" type="button" class="w-8 h-8 rounded-xl elevated flex items-center justify-center active:scale-90">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="rolesChecklist" class="p-3 overflow-y-auto space-y-1.5 flex-1"></div>
+      <div class="p-3 border-t border-theme flex items-center justify-between gap-2">
+        <button id="clearRolesModalBtn" type="button" class="px-3.5 py-2 rounded-xl elevated text-xs font-semibold active:scale-95">
+          Сбросить
+        </button>
+        <button id="applyRolesBtn" type="button" class="px-5 py-2 rounded-xl accent-bg text-xs sm:text-sm font-semibold active:scale-95 shadow-sm">
+          Применить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM SHEET / POPOVER: SETTINGS                                      -->
+  <!-- ===================================================================== -->
+  <div id="settingsOverlay" class="overlay-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-[3px] flex items-end sm:items-center justify-center sm:p-4">
+    <div class="bottom-sheet surface border-t sm:border border-theme rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="w-10 h-1 rounded-full bg-slate-400/40 mx-auto mt-2.5 sm:hidden"></div>
+      <div class="px-4 py-3 border-b border-theme flex items-center justify-between">
+        <h2 class="font-bold text-base">Настройки чтения</h2>
+        <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-xl elevated flex items-center justify-center active:scale-90">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-5">
+        <!-- Font Size -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Размер шрифта</span>
+            <span id="fontSizeValue" class="text-xs font-bold tabular-nums">17 px</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button id="fontDecBtn" type="button" class="py-2.5 rounded-xl elevated border border-theme font-bold text-sm active:scale-95 transition-transform">A−</button>
+            <button id="fontResetBtn" type="button" class="py-2.5 rounded-xl elevated border border-theme text-xs font-semibold text-muted active:scale-95 transition-transform">Стандарт</button>
+            <button id="fontIncBtn" type="button" class="py-2.5 rounded-xl elevated border border-theme font-bold text-base active:scale-95 transition-transform">A+</button>
+          </div>
+        </div>
+
+        <!-- Theme Selector -->
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Тема оформления</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-theme-choice="light" type="button" class="theme-choice-btn py-2.5 px-2 rounded-xl border border-theme elevated text-xs font-semibold flex flex-col items-center gap-1 active:scale-95 transition-all">
+              <span class="text-base">☀️</span>
+              <span>Светлая</span>
+            </button>
+            <button data-theme-choice="sepia" type="button" class="theme-choice-btn py-2.5 px-2 rounded-xl border border-theme elevated text-xs font-semibold flex flex-col items-center gap-1 active:scale-95 transition-all">
+              <span class="text-base">📜</span>
+              <span>Сепия</span>
+            </button>
+            <button data-theme-choice="dark" type="button" class="theme-choice-btn py-2.5 px-2 rounded-xl border border-theme elevated text-xs font-semibold flex flex-col items-center gap-1 active:scale-95 transition-all">
+              <span class="text-base">🌙</span>
+              <span>Тёмная</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- View Mode (when role is selected) -->
+        <div id="settingsRoleModeSection">
+          <span class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Режим показа реплик</span>
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl elevated">
+            <button data-mode-choice="all" type="button" class="mode-choice-btn py-2 rounded-lg text-xs font-semibold transition-all">Весь текст</button>
+            <button data-mode-choice="cue" type="button" class="mode-choice-btn py-2 rounded-lg text-xs font-semibold transition-all">С подсказкой</button>
+            <button data-mode-choice="only" type="button" class="mode-choice-btn py-2 rounded-lg text-xs font-semibold transition-all">Только мои</button>
+          </div>
+        </div>
+
+        <!-- Snow Toggle -->
+        <div class="flex items-center justify-between pt-1 border-t border-theme">
+          <div>
+            <p class="text-sm font-semibold">Рождественский снег</p>
+            <p class="text-xs text-muted">Лёгкая анимация на фоне</p>
+          </div>
+          <button id="snowToggleBtn" type="button" role="switch" aria-checked="true"
+            class="w-12 h-7 rounded-full p-1 transition-colors duration-200 flex items-center">
+            <span id="snowToggleThumb" class="w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-200"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM SHEET / MODAL: ACTORS TABLE                                    -->
+  <!-- ===================================================================== -->
+  <div id="actorsOverlay" class="overlay-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-[3px] flex items-end sm:items-center justify-center sm:p-4">
+    <div class="bottom-sheet surface border-t sm:border border-theme rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-2xl max-h-[84vh] flex flex-col overflow-hidden">
+      <div class="w-10 h-1 rounded-full bg-slate-400/40 mx-auto mt-2.5 sm:hidden"></div>
+      <div class="px-4 py-3 border-b border-theme flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-base">Актёры и роли</h2>
+          <p class="text-xs text-muted">Имена можно редактировать — всё сохраняется автоматически</p>
+        </div>
+        <button id="closeActorsBtn" type="button" class="w-8 h-8 rounded-xl elevated flex items-center justify-center active:scale-90">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="overflow-y-auto flex-1 p-3">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-theme text-muted">
+              <th class="py-2 px-2 font-semibold">Роль</th>
+              <th class="py-2 px-2 font-semibold hidden sm:table-cell">Кто это</th>
+              <th class="py-2 px-2 font-semibold text-center">Репл.</th>
+              <th class="py-2 px-2 font-semibold">Исполнитель</th>
+            </tr>
+          </thead>
+          <tbody id="actorsTableBody" class="divide-y divide-slate-400/15"></tbody>
+        </table>
+      </div>
+      <div class="p-3 border-t border-theme flex items-center justify-between">
+        <button id="resetActorsBtn" type="button" class="px-3 py-1.5 rounded-xl elevated text-xs font-medium text-muted active:scale-95">
+          Сбросить имена
+        </button>
+        <button id="closeActorsFooterBtn" type="button" class="px-4 py-1.5 rounded-xl accent-bg text-xs sm:text-sm font-semibold active:scale-95">
+          Готово
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ROLES & FULL VERBATIM SCRIPT (11 SCENES)
+    // =========================================================================
+    const DEFAULT_ROLES = [
+      { id: "РАССКАЗЧИК", desc: "повествование", defaultActor: "Света Андроник", dot: "#6366f1", badgeBg: "#e0e7ff", badgeText: "#3730a3", darkBg: "rgba(99,102,241,0.22)", darkText: "#c7d2fe" },
+      { id: "ДЖИМ", desc: "мальчик-сирота, разносчик газет", defaultActor: "Максим Знагован", dot: "#16a34a", badgeBg: "#dcfce7", badgeText: "#166534", darkBg: "rgba(34,197,94,0.22)", darkText: "#bbf7d0" },
+      { id: "ТОМ", desc: "бездомный музыкант", defaultActor: "Саша Букшенко", dot: "#d97706", badgeBg: "#fef3c7", badgeText: "#92400e", darkBg: "rgba(245,158,11,0.22)", darkText: "#fde68a" },
+      { id: "МИСТЕР ЭНДРЮС", desc: "хозяин книжной лавки", defaultActor: "Саша Визитиу", dot: "#dc2626", badgeBg: "#fee2e2", badgeText: "#991b1b", darkBg: "rgba(239,68,68,0.22)", darkText: "#fecaca" },
+      { id: "ЭЛИЗАБЕТ", desc: "жена хозяина", defaultActor: "Дина Процюк", dot: "#db2777", badgeBg: "#fce7f3", badgeText: "#9d174d", darkBg: "rgba(236,72,153,0.22)", darkText: "#fbcfe8" },
+      { id: "ГЕНРИ", desc: "сын хозяина", defaultActor: "Максим Букшенко", dot: "#ea580c", badgeBg: "#ffedd5", badgeText: "#9a3412", darkBg: "rgba(249,115,22,0.22)", darkText: "#fed7aa" },
+      { id: "МАЛЕНЬКАЯ ДЕВОЧКА", desc: "дочь хозяина (Мэри)", defaultActor: "Ангелина Андроник", dot: "#9333ea", badgeBg: "#f3e8ff", badgeText: "#6b21a8", darkBg: "rgba(168,85,247,0.22)", darkText: "#e9d5ff" },
+      { id: "ПОКУПАТЕЛЬНИЦА", desc: "посетительница лавки", defaultActor: "Аня Савина, Эля Андроник", dot: "#0891b2", badgeBg: "#cffafe", badgeText: "#155e75", darkBg: "rgba(6,182,212,0.22)", darkText: "#a5f3fc" },
+      { id: "МИСТЕР АРНИ", desc: "владелец запонки", defaultActor: "Рувим Процюк", dot: "#2563eb", badgeBg: "#dbeafe", badgeText: "#1e40af", darkBg: "rgba(59,130,246,0.22)", darkText: "#bfdbfe" },
+      { id: "ПИТЕР", desc: "молодой коллекционер", defaultActor: "Давид Андроник", dot: "#059669", badgeBg: "#d1fae5", badgeText: "#065f46", darkBg: "rgba(16,185,129,0.22)", darkText: "#a7f3d0" },
+      { id: "МИРИАМ", desc: "жена Питера", defaultActor: "Вика Андроник", dot: "#e11d48", badgeBg: "#ffe4e6", badgeText: "#9f1239", darkBg: "rgba(244,63,94,0.22)", darkText: "#fecdd3" },
+      { id: "БАБУШКА", desc: "бабушка Питера", defaultActor: "Богдана Юрочка", dot: "#7c3aed", badgeBg: "#ede9fe", badgeText: "#5b21b6", darkBg: "rgba(139,92,246,0.22)", darkText: "#ddd6fe" },
+      { id: "МИССИС ШЕЛБИ", desc: "хозяйка антикварной лавки", defaultActor: "София Золотарева", dot: "#475569", badgeBg: "#e2e8f0", badgeText: "#334155", darkBg: "rgba(148,163,184,0.25)", darkText: "#e2e8f0" },
+      { id: "ФИНАЛЬНЫЙ РАССКАЗЧИК", desc: "заключительное слово", defaultActor: "Света Андроник", dot: "#0d9488", badgeBg: "#ccfbf1", badgeText: "#115e59", darkBg: "rgba(20,184,166,0.22)", darkText: "#99f6e4" }
+    ];
+
+    const ROLE_MAP = Object.fromEntries(DEFAULT_ROLES.map(r => [r.id, r]));
+
+    const SCENES = [
+      {
+        id: "scene-1",
+        title: "Сцена 1: Улицы Лондона — Джим и Том",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "Каждое утро на улицах Лондона звенел весёлый голос Джима. Джим остался сиротой, когда ему было всего пять лет. С тех пор он жил лишь милостью добрых людей. Мальчик с малых лет понимал: этих людей посылает Сам Бог, ведь они появлялись в самые тяжёлые минуты." },
+          { type: "line", role: "ДЖИМ", text: "Газеты! Газеты! Свежие газеты, подходите!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Горожане привыкли к звонкому, задорному голосу маленького газетчика. Знали они и Тома — юного бездомного музыканта. Джим продаёт газеты, а Том рядом играет на гитаре и просит мелочь — привычная картина для самого сердца этого городка. Том был едва ли не единственным другом Джима и часто сидел рядом, просто чтобы побыть вместе." },
+          { type: "line", role: "ТОМ", text: "Здорово получается, паренёк! Ну как дела сегодня?" },
+          { type: "line", role: "ДЖИМ", text: "Привет, Том! Всё отлично, спасибо! Бог подарил нам ещё один чудесный день." },
+          { type: "line", role: "ТОМ", text: "Ты только и твердишь: «Бог дал, Бог послал». Да ты сам с утра до ночи надрываешься за кусок хлеба! А всё равно говоришь, будто это Бог даёт." },
+          { type: "line", role: "ДЖИМ", text: "Эх, Том! Да ведь это Бог дал мне работу! Попросишь Его — и тебе пошлёт." },
+          { type: "line", role: "ТОМ", text: "Ладно, ладно. Иди работай, а то покупателей растеряешь. А я уж как-нибудь перебьюсь." },
+          { type: "line", role: "ДЖИМ", text: "Газеты! Самые свежие новости! Спасибо! Спасибо вам!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Трудно было пройти мимо и не купить газету, когда на тебя смотрели такие большие, доверчивые голубые глаза. Чтобы заработать на миску супа и ломоть хлеба, Джиму нужно было каждый день продавать целую стопку газет. Не продаст — останется голодным. А вот его друг Том считал, что можно прожить и без работы. Он просто сидел со шляпой в руке и выпрашивал монетки у прохожих." },
+          { type: "line", role: "ТОМ", text: "У меня сегодня всего одна монетка. Зато моя собственная! А у тебя, дружище, полные карманы, только ни гроша из них тебе не принадлежит. И ты опять всё до копейки отдашь хозяину? Оставил бы пару монет себе, имеешь полное право! Хозяин ни за что не узнает. Эх, когда же я научу тебя жить?" },
+          { type: "line", role: "ДЖИМ", text: "Нет, Том, я никогда так не сделаю! Бог пошлёт мне денег, когда они понадобятся. А сейчас мне и так хорошо." },
+          { type: "line", role: "РАССКАЗЧИК", text: "Джим работал у мистера Эндрюса, хозяина местной книжной лавки. Мистер Эндрюс отлично знал, какой Джим трудяга и как ему с ним повезло, но виду не подавал. Денег мальчику он не платил вовсе. Говорил, что куска хлеба и крыши над головой с него вполне хватит. Бедняга Джим спал в сарае на соломе и ходил в рваных обносках. Новую одежду мистер Эндрюс ему не покупал нарочно: думал, чем жальче выглядит мальчишка, тем больше люди расчувствуются и купят больше газет. Мистер Эндрюс был человеком жадным, а Джим — честным. Каждый вечер он отдавал хозяину всё до единого пенни. Лавка мистера Эндрюса процветала, книги и газеты приносили отличный доход. Сам хозяин выглядел важным дельцом, вот только в двери своего магазина протискивался боком. Весь он был какой-то огромный, шумный и грубый. Джим прозвал его Грозой. И всё же покупателей у него всегда хватало, ведь в лавке продавались самые новые книги." }
+        ]
+      },
+      {
+        id: "scene-2",
+        title: "Сцена 2: Книжная лавка мистера Эндрюса",
+        items: [
+          { type: "direction", text: "(СЦЕНА: Книжная лавка.)" },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Новейшая книга, мэм! Буквально только что из-под станка!" },
+          { type: "line", role: "ПОКУПАТЕЛЬНИЦА", text: "О, да это же Уильям Хогарт! Прекрасно, именно за этим я и пришла." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Элизабет, обслужи, пожалуйста, благородную даму!" },
+          { type: "direction", text: "(Уводит детей)" },
+          { type: "line", role: "ЭЛИЗАБЕТ", text: "Дети, идите поиграйте на улице! Не видите, сколько сегодня покупателей?" },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Чем могу служить?" },
+          { type: "line", role: "ТОМ", text: "Простите за беспокойство, сэр, но я ищу работу. Не найдётся ли у вас..." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Исключено, молодой человек! Мы здесь торгуем книгами, а не раздаём работу. Это вам не благотворительное заведение!" },
+          { type: "line", role: "ТОМ", text: "Так и знал. И зачем только пытался?" }
+        ]
+      },
+      {
+        id: "scene-3",
+        title: "Сцена 3: Игры с детьми и пекарня",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "Детей Эндрюса часто видели играющими возле лавки. У маленького газетчика Джима совсем не было друзей — свободного времени у него почти не оставалось. Лишь по воскресным вечерам он мог прийти и поиграть с ними у входа в магазин." },
+          { type: "line", role: "ЭЛИЗАБЕТ", text: "Генри, поосторожнее, милый! Смотри, чтобы этот оборванец тебя не запачкал." },
+          { type: "line", role: "ГЕНРИ", text: "Всё будет хорошо, мама! Ну что, побежали! Кто первый до антикварной лавки?" },
+          { type: "line", role: "ДЖИМ", text: "Давай! Только, чур, по-честному, без жульничества!" },
+          { type: "line", role: "МАЛЕНЬКАЯ ДЕВОЧКА", text: "И я с вами! Подождите меня!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Генри был мальчиком избалованным и невоспитанным. Он вечно плутовал. Но Джим, как истинный христианин, всегда прощал его. И когда они бегали наперегонки, маленький газетчик всегда поддавался своему упитанному дружку." },
+          { type: "line", role: "ГЕНРИ", text: "Ура, я первый! Ну вы и копуши! Опять я победил! Теперь пора за кексом. Я его честно заслужил!" },
+          { type: "line", role: "МАЛЕНЬКАЯ ДЕВОЧКА", text: "И я тоже заслужила! И мне кекс!" },
+          { type: "line", role: "ДЖИМ", text: "Конечно, ты победил. Вы оба заслужили по кексу." },
+          { type: "line", role: "РАССКАЗЧИК", text: "Больше всего на свете городская детвора любила пекарню «Сладкий аромат». Чего там только не было: кексы, шоколадные конфеты, торты с яркой глазурью и всяческая сдоба! Генри каждый день находил повод, почему ему непременно полагается ещё одно пирожное. И сколько бы сладостей он ни съел, ему всё было мало. Поделиться с Джимом он даже не думал, а тот мог лишь мечтать хотя бы о крошечном кусочке. Почти всё своё время Джим проводил за работой. Он трудился с понедельника по субботу с утра до вечера. Единственной передышкой были воскресные часы. Каждое утро перед открытием он мёл улицу перед лавкой. И делал это Джим от чистого сердца, будто трудился для Самого Господа." },
+          { type: "line", role: "ДЖИМ", text: "Я знаю: Иисус всегда и во всём старался изо всех сил, и делал это с радостью!" }
+        ]
+      },
+      {
+        id: "scene-4",
+        title: "Сцена 4: Сочельник — разговор о Рождестве",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "Стояло тихое морозное утро. Был Сочельник — канун великого праздника Рождества. Первые лучи солнца пробивались сквозь утренний туман, а морозные узоры на окнах украшали дома лучше любых гирлянд. Джим уже вышел с метлой расчищать дорожку у лавки. Вскоре к нему подошёл продрогший Том, пряча руки в карманы старого пальто." },
+          { type: "line", role: "ТОМ", text: "С наступающим, Джим! Смотрю я на все эти нарядные витрины, свечи и гирлянды... Весь Лондон готовится к празднику. Только скажи мне по правде: какое нам с тобой, беднякам, дело до этого Рождества? Люди веселятся, дарят друг другу подарки, а мы даже толком не знаем, с чего всё это началось!" },
+          { type: "line", role: "ДЖИМ", text: "Как это не знаем, Том?! Рождество — это же день, когда в мир пришёл наш Спаситель! Много веков назад, в далёком городе Вифлееме, у Марии и Иосифа родился Младенец Иисус. В городе для Них не нашлось места ни в одном доме, и Царь всей земли родился в обычном хлеву, а колыбелью Ему стали простые ясли с сеном — точь-в-точь как у меня в сарае!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Том с интересом присел на ступеньку у лавки, а глаза Джима засияли: эту историю он готов был рассказывать снова и снова." },
+          { type: "line", role: "ДЖИМ", text: "В ту ночь небо над полем озарилось ярким светом, и ангелы возвестили простым пастухам великую радость: «Родился вам ныне в городе Давидовом Спаситель, Который есть Христос Господь!» А потом с Востока пришли мудрецы, ведомые Вифлеемской звездой, чтобы поклониться Ему и принести дары." },
+          { type: "line", role: "ТОМ", text: "Красивая история, Джим. Только зачем Самому Богу понадобилось оставлять небеса и рождаться в бедном хлеву? Разве Ему мало было славы наверху?" },
+          { type: "line", role: "ДЖИМ", text: "В том-то и дело, Том! Иисус пришёл не ради славы, а ради нас с тобой. Каждый человек на земле согрешил перед Богом и сам не может исправить свою жизнь или заслужить прощение. Поэтому Бог послал Своего Сына — чтобы Иисус прожил безгрешную жизнь, взял на Себя наши грехи на кресте и воскрес, подарив нам прощение, мир с Богом и вечную жизнь. Он пришёл спасти погибших и сделать нас родными детьми Небесного Отца!" },
+          { type: "line", role: "ТОМ", text: "Сделать детьми Небесного Отца... Даже такого, как я? Эх, Джим, твои слова греют лучше любого костра. Пойду попробую ещё раз поискать работу — может, и обо мне Господь вспомнит. До встречи!" }
+        ]
+      },
+      {
+        id: "scene-5",
+        title: "Сцена 5: Золотая запонка",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "Том ушёл, задумчиво напевая рождественский мотив, а Джим снова взялся за метлу. Улица опустела. Вдруг под метлой что-то звякнуло. Джим остановился и наклонился. На мостовой лежал странный предмет: колечко и два подвижных шарика. Вещица была золотистой, а в центре сверкал на солнце красный камешек. Джим хотел спрятать находку в карман, чтобы рассмотреть её в перерыв. Но тут звякнул дверной колокольчик, и из лавки вышел Генри." },
+          { type: "line", role: "ГЕНРИ", text: "Что это там у тебя?" },
+          { type: "line", role: "ДЖИМ", text: "Сам не знаю. Только что нашёл." },
+          { type: "line", role: "ГЕНРИ", text: "Да это же запонка! Хотя откуда тебе знать, оборванцу нищему!" },
+          { type: "line", role: "ДЖИМ", text: "А зачем она?" },
+          { type: "line", role: "ГЕНРИ", text: "Запонки богачи и важные господа носят на рукавах парадных рубашек!" },
+          { type: "line", role: "ДЖИМ", text: "Значит, нужно вернуть её хозяину." },
+          { type: "line", role: "ГЕНРИ", text: "Ты что, с ума сошёл? Это же чистейшее золото, да ещё и с драгоценным камнем! Даже представить страшно, сколько она стоит! И ты хочешь её отдать? Да знаешь, сколько сладостей на неё можно накупить?!" },
+          { type: "line", role: "ДЖИМ", text: "Но сладости покупают за деньги, а не за запонки." },
+          { type: "line", role: "ГЕНРИ", text: "Ну и дуралей! Мы отнесём её в антикварную лавку, и нам отвалят кучу денег на пирожные!" },
+          { type: "line", role: "ДЖИМ", text: "Нет, Генри, отдай! Я найду того, кто её потерял. Я христианин, а христиане чужого не берут." },
+          { type: "line", role: "ГЕНРИ", text: "Ишь какой правильный выискался! На, забирай!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Генри со злостью швырнул запонку прямо в лицо Джиму и убежал. Джим поднял её, стряхнул пыль и бережно спрятал в карман. Слова Генри не выходили у него из головы." },
+          { type: "line", role: "ДЖИМ", text: "Хм... А может... может, и правда продать? Как я найду хозяина? Это же почти невозможно! Да и сам виноват, нечего разбрасывать такие дорогие вещи. А мне бы так пригодились деньги на Библию... Вдруг это Бог ответил на мои молитвы? Нет, не может быть! Иисус так бы не поступил. Он бы обязательно вернул. Вот и я верну, чего бы мне это ни стоило! А пока спрячу её получше, пока хозяин не найдётся." },
+          { type: "line", role: "РАССКАЗЧИК", text: "Джим побежал в сарай, чтобы спрятать запонку в надёжное место. Он спал на маленькой подушке, набитой сеном. Вытащив пучок сухой травы, он выдернул крепкую нитку из прорехи на штанах и привязал запонку к самому уголку наволочки. Затем снова набил подушку сеном и поспешил закончить уборку. Теперь за находку можно было не волноваться. Весь день Джим только и думал о том человеке, который потерял запонку." },
+          { type: "line", role: "ДЖИМ", text: "Наверное, он уже сбился с ног, разыскивая её. Если сам не объявится, попрошу мистера Эндрюса напечатать объявление в газете." }
+        ]
+      },
+      {
+        id: "scene-6",
+        title: "Сцена 6: Пропажа и обвинение",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "С этими мыслями Джим возвращался вечером в лавку, чтобы сдать дневную выручку. Подойдя ближе, он увидел, что с мистером Эндрюсом разговаривает высокий джентльмен, а рядом крутится Генри и что-то с жаром доказывает." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "А вот и он! Подойди-ка сюда, дружок!" },
+          { type: "line", role: "ДЖИМ", text: "Добрый вечер, сэр!" },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Джим, вот мистер Арни потерял запонку. Генри говорит, что её нашёл ты. Немедленно верни вещь мистеру Арни!" },
+          { type: "line", role: "ДЖИМ", text: "Я... да, конечно!" },
+          { type: "line", role: "ЭЛИЗАБЕТ", text: "И только попробуй соврать! Генри нам всё рассказал!" },
+          { type: "line", role: "ДЖИМ", text: "Да, мистер Арни! Как хорошо, что вы пришли! Я правда её нашёл и никак не знал, как вас разыскать. Я сейчас, одна нога здесь — другая там!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Не успев договорить, Джим со всех ног помчался в сарай. Он был счастлив, что владелец запонки наконец нашёлся! В сарае всё лежало на своих местах, вот только ни один угол подушки не был перевязан ниткой. Джим вытряхнул всё сено, перебрал каждую соломинку — запонки не было. Сердце бешено заколотилось в груди, на лбу выступил холодный пот, а лицо побелело как полотно." },
+          { type: "line", role: "ДЖИМ", text: "А вдруг... может быть... может, она где-то рядом? Нет, я же сам привязал её к уголку! Куда же она делась? Неужели выскользнула и упала в солому? Что же я теперь скажу мистеру Арни?!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Джим ничего не понимал. Куда могла исчезнуть запонка? Что делать? В голову приходила лишь одна мысль: есть Тот, Кто видит всё и знает правду. Только Он может помочь." },
+          { type: "line", role: "ДЖИМ", text: "Господи, помоги мне! Пожалуйста, помоги! Ты же всё знаешь... Спаси меня, Господи!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Только это и смогли прошептать побелевшие губы. Немного успокоившись, Джим понял: нужно идти и честно во всём признаться мистеру Эндрюсу и мистеру Арни. Пусть даже ему не поверят — он обязан сказать правду. Еле передвигая ноги, мальчик побрёл обратно в лавку." },
+          { type: "line", role: "ДЖИМ", text: "Простите меня, сэр, но..." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Никаких «но»! Я, кажется, ясно сказал: запонка должна быть здесь. Немедленно!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Не торопите его, мистер Эндрюс. Давайте послушаем, что скажет мальчик." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Да что тут слушать! Я с самого начала знал, что этот прощелыга решит её присвоить!" },
+          { type: "line", role: "ДЖИМ", text: "Простите, пожалуйста! Я спрятал её в надёжное место, чтобы вернуть хозяину, а сейчас её там нет! Я правда не знаю, куда она пропала! Я всё до единой соломинки перерыл!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Что ж, паренёк, у меня нет причин тебе не верить. Давай подождём до завтра. Ты успокоишься, всё хорошенько вспомнишь — шаг за шагом, глядишь, она и найдётся." },
+          { type: "line", role: "МАЛЕНЬКАЯ ДЕВОЧКА", text: "Да что с ним говорить! Наверняка забрал её себе!" },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Ах ты, негодник! Я всегда знал, что из тебя вырастет вор! И это после всего, что мы для тебя сделали! Даю тебе ровно один час. И если через час запонка не будет лежать здесь, ты горько пожалеешь!" },
+          { type: "direction", text: "(Хватает Джима за шарф и толкает.)" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Мистер Эндрюс кипел от злости и сыпал угрозами. Бедный мальчик был так напуган, что даже не помнил, как добрёл до сарая. В слезах он рухнул на солому. Казалось, весь мир восстал против него, и заступиться за него некому. Почему никто не верит ему? Положение казалось безвыходным. Но на самом деле Тот, Кто неизмеримо сильнее всех невзгод, уже незримо вступился за Джима, и скоро всё тайное должно было стать явным. Мистер Арни был человеком очень состоятельным — куда богаче, чем казался на первый взгляд. Без запонки он бы прекрасно обошёлся, но это был подарок лучшего друга, и вещь была ему бесконечно дорога. Обнаружив пропажу, он прошёл назад весь свой путь и вспомнил, что доставал руку из кармана только возле газетного лотка. (Мистер Арни рассказывает всю историю мистеру Эндрюсу.)" },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Уверяю вас, мистер Арни: Джим не отдаёт запонку только потому, что хочет её сбыть!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Что ж, раз вы так уверены, спорить не стану. Вам ваших работников знать лучше." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Я проучу его за воровство и дерзкое упрямство! Мало того что он ест мой хлеб, так теперь ещё и позорит честное имя моей семьи!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Понимаю вас, мистер Эндрюс. Но всё же проявите благоразумие. У мальчика вся жизнь впереди. Похоже, его попросту некому было научить, что воровать и лгать — это дурно." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Вы совершенно правы, мистер Арни! Своим-то детям я внушаю это с пелёнок и всегда подаю им личный пример. Мои дети вырастут благородными людьми!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Разумеется. У столь благородного джентльмена и дети непременно будут благородными." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Благодарю вас! Премного благодарен! Да-да, именно так!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Знаете, если бы он сам признался, что взял запонку, и вернул её, я бы его простил." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Простить?! О чём вы, мистер Арни! Если спускать им такое с рук, они никогда не научатся честности. О, я отлично знаю эту породу!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Хм, взгляды у нас с вами разные. Что ж, мне пора." }
+        ]
+      },
+      {
+        id: "scene-7",
+        title: "Сцена 7: В гостях у бабушки — Питер и Мириам",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "Распрощавшись, мистер Арни ушёл домой. А в это время в другой части Лондона царила радостная суматоха. Молодой человек по имени Питер и его жена Мириам приехали навестить бабушку, которую не видели много лет. Питер был страстным коллекционером: старинные книги, диковинные вещицы, безделушки — он собирал буквально всё. В каждом городе он непременно находил местную антикварную лавку. И почти всегда среди кучи старого хлама ему удавалось отыскать настоящее сокровище. Бабушка прекрасно знала об этой страсти внука и очень хотела кое-что ему рассказать." },
+          { type: "line", role: "БАБУШКА", text: "Мальчик мой дорогой, как же я рада! Наконец-то вы приехали! Погляди только, как ты возмужал! Стал таким статным джентльменом! А какая красавица у тебя жена! Милочка, я так счастлива наконец познакомиться с тобой лично!" },
+          { type: "line", role: "ПИТЕР", text: "Бабушка, мы так скучали! Мне не терпится пройтись по вашему городку!" },
+          { type: "line", role: "БАБУШКА", text: "Я всей душой хочу, чтобы вы чудесно провели время в Лондоне. Но умоляю тебя: не броди по сомнительным лавкам со старьём! И особенно обходи стороной заведение миссис Шелби." },
+          { type: "line", role: "ПИТЕР", text: "Бабушка, но ты же сама писала в письме, сколько редких диковинок продаётся у миссис Шелби! Я уверен, что найду там что-то стоящее для своей коллекции." },
+          { type: "line", role: "БАБУШКА", text: "Да вы же только с дороги! К тому же лавка эта в самом дурном районе города. А хозяйка... Остерегайся её, милый! Это злая, подозрительная женщина." },
+          { type: "line", role: "МИРИАМ", text: "Дорогой, пожалуй, бабушка права. Мы едва приехали, и мне бы совсем не хотелось запачкать новое платье в трущобах." },
+          { type: "line", role: "БАБУШКА", text: "Вот, послушай жену, милый! К тому же люди болтают, что за этой женщиной водятся весьма тёмные делишки." },
+          { type: "line", role: "РАССКАЗЧИК", text: "От этих предостережений интерес Питера к таинственной лавке только разгорелся. Он просто обязан был туда заглянуть! Старинные вещи всегда манили его своими загадками." },
+          { type: "line", role: "ПИТЕР", text: "Не волнуйтесь за меня, мои прекрасные дамы! Отдохните пока и выпейте чаю. Я прослежу, чтобы багаж занесли в дом, и тут же к вам присоединюсь." }
+        ]
+      },
+      {
+        id: "scene-8",
+        title: "Сцена 8: Антикварная лавка миссис Шелби",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "Лавка миссис Шелби пряталась в самом конце узкого переулка, но покупателей там всегда хватало. Опытный коллекционер Питер не мог пройти мимо столь любопытного места. Он с интересом разглядывал витрины. Его позабавило, что в лавке пахло одновременно ветхим тряпьём, мебельным лаком и жареной курицей. Хозяйка стояла за прилавком и подозрительно косилась на молодого джентльмена. Питер не обращал на неё внимания и подошёл к полкам со статуэтками и шкатулками. Он так увлёкся, что даже не обратил внимания, как звякнул дверной колокольчик и кто-то вошёл." },
+          { type: "line", role: "ТОМ", text: "Простите за беспокойство, сударыня. У вас случайно не найдётся какой-нибудь работы?" },
+          { type: "line", role: "МИССИС ШЕЛБИ", text: "Работы?! Ты что, ослеп? Не видишь, какие ценности вокруг? Думаешь, я пущу к себе первого встречного бродягу? А ну пошёл вон отсюда!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Сколько раз Том пытался найти хоть какую-то работу — и всё впустую. Вспомнив слова Джима о молитве, он решил попробовать в последний раз. Если и теперь ничего не выйдет — он бросит эти попытки навсегда." },
+          { type: "line", role: "ТОМ", text: "Господи... Я ведь никогда с Тобой не говорил. Но Джим всё время повторяет, что Ты даёшь просящим... Если Тебе не трудно, пошли мне, пожалуйста, хоть какую-нибудь работу!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Питер был возмущён тем, как грубо торговка прогнала несчастного парня. Он уже собрался выйти следом, чтобы помочь ему, как вдруг дверь распахнулась и в лавку вбежал мальчишка." },
+          { type: "line", role: "ГЕНРИ", text: "Добрый день! Я хочу продать одну вещицу. Нашёл прямо на улице. Вот, взгляните!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "В руке Генри сверкнула золотая запонка. Питер сразу определил: вещь тонкой работы, сделанная на заказ и очень дорогая. Он решил остаться и понаблюдать. Миссис Шелби ещё раз подозрительно зыркнула на Питера и отвела мальчишку в угол. Происхождение вещей торговку мало волновало, а вот сбить цену она никогда не упускала случая." },
+          { type: "line", role: "МИССИС ШЕЛБИ", text: "И на что же тебе понадобились деньги, мальчик мой?" },
+          { type: "line", role: "ГЕНРИ", text: "Я накуплю целую гору пирожных, конфет, сладких булочек и..." },
+          { type: "line", role: "МИССИС ШЕЛБИ", text: "Хватит, хватит! И сколько же ты хочешь за эту безделушку?" },
+          { type: "line", role: "ГЕНРИ", text: "Сударыня, это вовсе не безделушка! Это золотая запонка! На ней даже проба есть!" },
+          { type: "line", role: "МИССИС ШЕЛБИ", text: "Э, нет, никакой пробы тут нет, милый! Это просто буквы. Сам погляди! Видишь? Это даже не золото. Но ладно уж, на сладости я тебе насыплю." },
+          { type: "line", role: "РАССКАЗЧИК", text: "Генри пригляделся к запонке и с досадой увидел, что там выбиты всего две буквы: «С» и «А». Делать было нечего, пришлось поверить миссис Шелби." },
+          { type: "line", role: "ГЕНРИ", text: "И сколько вы за неё дадите?" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Торговка отсчитала ему несколько монет, и счастливый Генри выскочил на улицу: после таких речей он не надеялся выручить и этого. Питер тут же вспомнил слова бабушки: подозрительная женщина с тёмными делишками! Молодой человек решил проследить за мальчишкой. Чтобы не вызвать подозрений, он схватил с полки первую попавшуюся вещицу, заплатил торговке куда больше, чем она стоила, и выбежал наружу — торговаться было некогда. Генри как раз сворачивал за угол. Питер прибавил шагу, но, не заметив выходившего навстречу джентльмена, с размаху налетел на него." },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Ох, простите великодушно, сэр! Питер?! Ты ли это? Что ты делаешь в Лондоне?" },
+          { type: "line", role: "ПИТЕР", text: "Мистер Арни! Какая встреча! Как я рад вас видеть! А вы какими судьбами в этих краях?" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "О, это целая история! Приехал навестить бабушку? Дай угадаю: идёшь от миссис Шелби? Помню-помню твою страсть собирать всякую всячину — мимо открытой лавки ты ни за что спокойно не пройдёшь!" },
+          { type: "line", role: "ПИТЕР", text: "В самую точку! И только что я видел, как старая плутовка обманула мальчишку, купив у него за бесценок золотую запонку." },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Золотую запонку?! С красным камнем?!" },
+          { type: "line", role: "ПИТЕР", text: "Да! А откуда вы знаете?" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Да я ищу её уже второй день! Как выглядел тот мальчик?" },
+          { type: "line", role: "ПИТЕР", text: "Темноволосый, пухлый, с маленькими глазками." },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Генри! Это точно он!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Выслушав рассказ мистера Арни, Питер не колебался ни секунды." },
+          { type: "line", role: "ПИТЕР", text: "Мистер Арни, нужно скорее бежать в лавку и спасать Джима! Судя по всему, хозяин у него настоящий зверь!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Скорее, Питер! Нельзя терять ни минуты, раз уж мы знаем, кто истинный вор!" }
+        ]
+      },
+      {
+        id: "scene-9",
+        title: "Сцена 9: Разоблачение Генри и утешение Джима",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "Тем временем Генри тоже зря времени не терял. Он влетел в кондитерскую и набрал сладостей, сколько смог унести. Он набивал рот пирожными и ликовал, что ни с кем не нужно делиться. Мэри не знала, где он, а Джиму за ложь крепко достанется, так что он не появится на улице и ничего не увидит. Но когда Генри подходил к отцовской лавке, он заметил двух мужчин, спешащих ко входу. Одним из них был мистер Арни, а второй был точь-в-точь как тот покупатель из антикварной лавки. Мальчик не понимал, что стряслось, но кусок вдруг застрял у него в горле, а сладости мигом потеряли всякий вкус." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Генри! Генри! Куда он запропастился? Генри, сию же секунду ко мне!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Услышав грозный голос отца, Генри похолодел: дело плохо. Первой мыслью было броситься наутёк, но куда бежать? Потом он подумал уговорить Джима взять вину на себя — ведь тот никогда ни в чём ему не отказывал. Но сделать он ничего не успел: из-за угла появилась мать." },
+          { type: "line", role: "ЭЛИЗАБЕТ", text: "Генри, сынок! Где ты пропадаешь? Разве ты не слышишь, как отец тебя зовёт?" },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Генри! Что всё это значит?! Питер только что рассказал мне всё, что видел в антикварной лавке!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Генри понял, что пойман с поличным. Отпираться было бессмысленно, и ему ничего не оставалось, как сознаться." },
+          { type: "line", role: "ГЕНРИ", text: "Да... то есть нет, я не крал! Я просто взял её из подушки Джима! Он сам виноват! Надо было прятать лучше, где никто не найдёт! Все же знают про его тайник!" },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Как ты смеешь оправдываться?! Ты покрыл позором всю нашу семью! Я уважаемый, почтенный человек, а ты... ты!.." },
+          { type: "line", role: "РАССКАЗЧИК", text: "Генри сквозь слёзы выложил всё: как продал запонку и как спустил все деньги на сладости. Но раскаяния в нём не было ни капли — он плакал лишь от жалости к себе. Ему было до слёз обидно, что его поймали, и вдвойне обидно оттого, что запонка оказалась настоящим золотом, а буквы на ней были инициалами мистера Арни." },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Простите, господа. Я сам разберусь с этим негодником." },
+          { type: "line", role: "ЭЛИЗАБЕТ", text: "Это какая-то ошибка! Я уверена, что это Джим подбил его продать запонку! Мой мальчик ни за что бы сам до такого не додумался!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Питер и мистер Арни решили оставить родителей разбираться со своим сыном, а сами поспешили в старый сарай. Они опоздали и не успели уберечь Джима от жестокого наказания, но хотели хотя бы утешить его. Мистер Арни был человеком с добрым сердцем и искренне хотел извиниться перед мальчиком. А Питер, как верующий христианин, никогда не проходил мимо чужой беды. Они нашли Джима на соломе — одинокого, плачущего в темноте. Луч фонаря осветил его заплаканное личико и красные от слёз глаза." },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Джим, я пришёл попросить у тебя прощения. По моей вине ты был наказан ни за что. Прости меня, пожалуйста!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Спросонья Джим не мог взять в толк, что происходит и откуда в его сарае двое нарядных господ. Но затем вчерашние события вспыхнули в его памяти." },
+          { type: "line", role: "ДЖИМ", text: "Вы нашли запонку?" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Да, Джим, мы всё знаем. Генри выследил твой тайник, забрал её и продал миссис Шелби. Он понесёт наказание, а твоей вины тут нет." },
+          { type: "line", role: "ДЖИМ", text: "Как же я рад, что вы больше не считаете меня вором!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Джим, я непременно должен загладить свою вину. Скажи, чем я могу тебе помочь?" },
+          { type: "line", role: "ДЖИМ", text: "Что вы, мистер Арни, не беспокойтесь обо мне! Я верю в Иисуса, а Он никогда меня не оставляет." },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Но тебя ведь наказали без всякой вины!" },
+          { type: "line", role: "ДЖИМ", text: "Я ученик Иисуса. А Он ведь тоже терпел страдания безвинно." },
+          { type: "line", role: "РАССКАЗЧИК", text: "Мальчик говорил с такой детской простотой и чистотой, что мистер Арни и Питер в изумлении переглянулись. Они и представить не могли, что среди этих трущоб отыщется такое чистое сокровище." },
+          { type: "line", role: "ПИТЕР", text: "Скажи, Джим, а есть у тебя заветное желание? Рождественская мечта? Наверняка ведь есть то, о чём ты давно грезишь: сладости, тёплая одежда или, может быть, хорошая книга?" },
+          { type: "line", role: "ДЖИМ", text: "Книга? Да! Больше всего на свете я мечтаю о Библии! Но это такая дорогая книга, мне о ней и мечтать не сметь... А сладости мне ни к чему, я и без них проживу. И одежда новая не нужна: старая ведь ещё держится!" },
+          { type: "line", role: "МИСТЕР АРНИ", text: "Считай, что твоя мечта сбылась. Библия у тебя обязательно будет!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Радость Джима была безгранична. Питер и мистер Арни всем сердцем ощутили благодарность мальчика. Их потряс этот ребёнок, у которого не было ничего на белом свете, но который превыше всего жаждал Слова Божьего. Попрощавшись, неожиданные гости ушли. А Джим ещё долго лежал на соломе, не веря своему счастью: сон это или явь? И снова его уста шептали хвалу Тому, Кто видит и знает всё на свете. В Божьем замысле Джиму было отведено особое место. Господь знал, почему всё сложилось именно так и почему это должно было случиться в самый канун Рождества. С этой благодарной мыслью мальчик уснул — ведь завтра наступал святой праздник." }
+        ]
+      },
+      {
+        id: "scene-10",
+        title: "Сцена 10: Решение Питера и Мириам",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "Рождественские гимны, звучавшие на улицах города, не радовали бабушку и Мириам. Обе тщетно пытались скрыть нарастающую тревогу. Они брались за книги, но строчки расплывались: все мысли были только о Питере. Куда же он пропал? Столько времени прошло с тех пор, как они расстались! Мириам корила себя за то, что побеспокоилась о своём платье и отпустила мужа одного. Бабушка бранила себя за излишнюю строгость и запрет ходить к миссис Шелби. Вдруг в прихожей раздались торопливые шаги. Это был Питер!" },
+          { type: "line", role: "ПИТЕР", text: "Мои дорогие, простите, что заставил вас так долго ждать! Но вы даже представить себе не можете, свидетелем какой невероятной истории я стал!" },
+          { type: "line", role: "МИРИАМ", text: "Неужели на свете есть хоть одна история, которая стоит наших слёз и тревог?! Мы же тут места себе не находили!" },
+          { type: "line", role: "БАБУШКА", text: "Полно тебе, милочка! История историей, главное — он вернулся целым и невредимым!" },
+          { type: "line", role: "ПИТЕР", text: "Простите меня, милые мои! Но, поверьте, это того стоило! Это не просто история — речь идёт о судьбе человека!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Питеру не терпелось выложить всё как на духу. Он начал с самого начала. Первым делом признал перед бабушкой её правоту: миссис Шелби действительно оказалась той ещё прохвосткой. Но больше всего его потрясло благородство маленького Джима. Питер с восторгом рассказывал, как мальчик без тени злобы простил своих обидчиков, как он мечтает о собственной Библии и как наотрез отказался от лакомств и новой одежды." },
+          { type: "line", role: "БАБУШКА", text: "Какая чистая душа! Но, Господи, в какой же нищете растёт бедняжка! Неужели мы ничем не можем ему помочь?" },
+          { type: "line", role: "РАССКАЗЧИК", text: "В этот миг Питер взглянул на жену и увидел в её глазах трепетный огонёк надежды. Он понял её без слов. Они так долго молили Бога о детях, но доктора вынесли жестокий приговор: своих детей у них быть не может." },
+          { type: "line", role: "ПИТЕР", text: "Родная моя, я знаю, о чём ты думаешь. Я сам горячо молился об этом всю дорогу домой! Только не знал, как тебе сказать: мальчику ведь уже двенадцать. Но ты же всегда мечтала о сыне!" }
+        ]
+      },
+      {
+        id: "scene-11",
+        title: "Сцена 11: Рождественское чудо (Финал)",
+        items: [
+          { type: "line", role: "РАССКАЗЧИК", text: "Сам Господь, Отец всех сирот, позаботился о маленьком газетчике. Он вложил в сердца Питера и Мириам решение усыновить Джима. Они не могли ждать ни секунды! Супруги тут же бросились к мистеру Эндрюсу, чтобы объявить о своём намерении. По пути они встретили мистера Арни, и тот с радостью пошёл с ними: все понимали, что такие встречи не бывают случайными — здесь действовала рука Божья. Утром, помолившись перед выходом на работу, Джим от всего сердца поблагодарил Бога за ещё одно Рождество в тёплом сарае. Он знал, что в праздник на улицах почти не будет покупателей, но мистер Эндрюс был слишком жаден, чтобы упустить хоть пенни выгоды, поэтому Джиму приходилось работать даже в Рождество. Подойдя к лавке, Джим замер от удивления: для такой рани у дверей собралось необычно много людей. Все смотрели прямо на него, словно только его и ждали. И даже грозный мистер Эндрюс... улыбался!" },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Джим, у нас для тебя рождественский подарок! Мистер Питер и его супруга хотят забрать тебя с собой в Бристоль!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "Джим остолбенел. Он не верил собственным ушам: неужели это не сон?" },
+          { type: "line", role: "ПИТЕР", text: "Тебе будет очень хорошо с нами, сынок." },
+          { type: "line", role: "МИРИАМ", text: "Ты пойдёшь в школу, милый!" },
+          { type: "line", role: "ПИТЕР", text: "Тебе больше не придётся мёрзнуть на улице с газетами. У тебя будет свой тёплый, уютный дом. А мы постараемся стать для тебя самыми любящими и заботливыми родителями." },
+          { type: "line", role: "РАССКАЗЧИК", text: "Зная суровый нрав хозяина, Джим больше всего поразился тому, что мистер Эндрюс не просто безропотно отпускает его, но ещё и напутствует с улыбкой:" },
+          { type: "line", role: "МИСТЕР ЭНДРЮС", text: "Уверен, ты об этом не пожалеешь!" },
+          { type: "line", role: "РАССКАЗЧИК", text: "И только тогда Джим понял: если бы не эта злополучная запонка, никто на свете не заставил бы мистера Эндрюса отпустить дарового работника. Но теперь, спасая честь семьи и заглаживая вину непутёвого сына, почтенный хозяин не смел отказать. Однако на этом рождественские чудеса не кончились!" },
+          { type: "line", role: "ТОМ", text: "Джим! Джим! Я тебя по всему городу ищу! Спасибо тебе, Джим! Я тоже получил рождественский подарок! Ты был прав: я помолился, и Бог послал мне работу! Теперь я буду продавать газеты! Я столько дней смотрел, как бойко ты это делаешь, и теперь попробую сам!" },
+          { type: "line", role: "МАЛЕНЬКАЯ ДЕВОЧКА", text: "Джим, я буду так скучать по тебе!" },
+          { type: "line", role: "ГЕНРИ", text: "Джим... прости меня за всё. Ты всегда был добр ко мне. Ты настоящий христианин. Прости меня, пожалуйста!" },
+          { type: "line", role: "ДЖИМ", text: "Всё хорошо, Генри. Я не держу на тебя зла. Я прощаю тебя." },
+          { type: "line", role: "МИСТЕР АРНИ", text: "А вот и та самая книга, о которой ты так долго мечтал!" },
+          { type: "line", role: "ДЖИМ", text: "У меня... у меня просто нет слов! Все мои молитвы исполнились в один миг! Спасибо вам всем! И слава Тебе, Господи Иисусе!" },
+          { type: "direction", text: "(Все собираются на сцене.)" },
+          { type: "line", role: "ФИНАЛЬНЫЙ РАССКАЗЧИК", text: "Поначалу трудно было разглядеть, что в этой истории совершает Господь. Но Джим остался верным Ему даже в самых горьких испытаниях. И в конце концов всё встало на свои места: великий Божий замысел открылся во всей красе. Пусть же эта история станет для каждого из нас напоминанием: даже когда кажется, что всё рушится, Господь держит всё в Своих руках! И Он силён обратить всё нам во благо. Идите и расскажите об этом с гор, по холмам и повсюду!" }
+        ]
+      }
+    ];
+
+    // Pre-calculate global IDs and exact line counts
+    const ROLE_LINE_COUNTS = {};
+    DEFAULT_ROLES.forEach(r => (ROLE_LINE_COUNTS[r.id] = 0));
+    let uidCounter = 0;
+    SCENES.forEach(scene => {
+      scene.items.forEach(item => {
+        item.uid = `line-${uidCounter++}`;
+        if (item.type === "line" && ROLE_LINE_COUNTS[item.role] !== undefined) {
+          ROLE_LINE_COUNTS[item.role]++;
+        }
+      });
+    });
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE (christmas_miracle_script_v3)
+    // =========================================================================
+    const STORAGE_KEY = "christmas_miracle_script_v3";
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn("Storage load failed:", e);
+      }
+      return {};
+    }
+
+    const saved = loadSaved();
+    const state = {
+      theme: saved.theme || "sepia", // Default: warm sepia paper
+      fontSize: Number(saved.fontSize) || 17,
+      selectedRoles: Array.isArray(saved.selectedRoles) ? saved.selectedRoles : [],
+      viewMode: saved.viewMode || "all", // 'all' | 'cue' | 'only'
+      memoryMode: Boolean(saved.memoryMode),
+      snowEnabled: saved.snowEnabled !== undefined ? Boolean(saved.snowEnabled) : true,
+      actors: { ...Object.fromEntries(DEFAULT_ROLES.map(r => [r.id, r.defaultActor])), ...(saved.actors || {}) },
+      searchQuery: "",
+      searchOpen: false,
+      teleprompterOpen: false,
+      revealedUids: new Set(),
+      myLineUids: [],
+      currentMyLineIdx: -1
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          fontSize: state.fontSize,
+          selectedRoles: state.selectedRoles,
+          viewMode: state.viewMode,
+          memoryMode: state.memoryMode,
+          snowEnabled: state.snowEnabled,
+          actors: state.actors
+        }));
+      } catch (e) {
+        console.warn("Storage save failed:", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. DOM REFERENCES
+    // =========================================================================
+    const el = {
+      progressBar: document.getElementById("progressBar"),
+      rolePillDot: document.getElementById("rolePillDot"),
+      rolePillLabel: document.getElementById("rolePillLabel"),
+      activeModeTag: document.getElementById("activeModeTag"),
+      // Search
+      toggleSearchBtn: document.getElementById("toggleSearchBtn"),
+      searchDrawer: document.getElementById("searchDrawer"),
+      searchInput: document.getElementById("searchInput"),
+      searchStatus: document.getElementById("searchStatus"),
+      searchCount: document.getElementById("searchCount"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      closeSearchBtn: document.getElementById("closeSearchBtn"),
+      // Script
+      scriptContainer: document.getElementById("scriptContainer"),
+      emptyState: document.getElementById("emptyState"),
+      backToTopBtn: document.getElementById("backToTopBtn"),
+      // Floating Dock
+      dockNoRole: document.getElementById("dockNoRole"),
+      dockRehearsal: document.getElementById("dockRehearsal"),
+      dockTeleprompter: document.getElementById("dockTeleprompter"),
+      dockSelectRolePrompt: document.getElementById("dockSelectRolePrompt"),
+      openTeleprompterFromIdleBtn: document.getElementById("openTeleprompterFromIdleBtn"),
+      openTeleprompterFromRehearsalBtn: document.getElementById("openTeleprompterFromRehearsalBtn"),
+      prevLineBtn: document.getElementById("prevLineBtn"),
+      nextLineBtn: document.getElementById("nextLineBtn"),
+      lineCounter: document.getElementById("lineCounter"),
+      memoryModeBtn: document.getElementById("memoryModeBtn"),
+      cycleModeBtn: document.getElementById("cycleModeBtn"),
+      cycleModeLabel: document.getElementById("cycleModeLabel"),
+      teleprompterBackBtn: document.getElementById("teleprompterBackBtn"),
+      teleprompterPlayPauseBtn: document.getElementById("teleprompterPlayPauseBtn"),
+      tpIcon: document.getElementById("tpIcon"),
+      tpLabel: document.getElementById("tpLabel"),
+      speedSlider: document.getElementById("speedSlider"),
+      // Overlays
+      openScenesBtn: document.getElementById("openScenesBtn"),
+      scenesOverlay: document.getElementById("scenesOverlay"),
+      closeScenesBtn: document.getElementById("closeScenesBtn"),
+      scenesList: document.getElementById("scenesList"),
+      openRolesBtn: document.getElementById("openRolesBtn"),
+      rolesOverlay: document.getElementById("rolesOverlay"),
+      closeRolesBtn: document.getElementById("closeRolesBtn"),
+      rolesChecklist: document.getElementById("rolesChecklist"),
+      clearRolesModalBtn: document.getElementById("clearRolesModalBtn"),
+      applyRolesBtn: document.getElementById("applyRolesBtn"),
+      openSettingsBtn: document.getElementById("openSettingsBtn"),
+      settingsOverlay: document.getElementById("settingsOverlay"),
+      closeSettingsBtn: document.getElementById("closeSettingsBtn"),
+      fontSizeValue: document.getElementById("fontSizeValue"),
+      fontDecBtn: document.getElementById("fontDecBtn"),
+      fontResetBtn: document.getElementById("fontResetBtn"),
+      fontIncBtn: document.getElementById("fontIncBtn"),
+      settingsRoleModeSection: document.getElementById("settingsRoleModeSection"),
+      snowToggleBtn: document.getElementById("snowToggleBtn"),
+      snowToggleThumb: document.getElementById("snowToggleThumb"),
+      openActorsBtn: document.getElementById("openActorsBtn"),
+      actorsOverlay: document.getElementById("actorsOverlay"),
+      closeActorsBtn: document.getElementById("closeActorsBtn"),
+      closeActorsFooterBtn: document.getElementById("closeActorsFooterBtn"),
+      actorsTableBody: document.getElementById("actorsTableBody"),
+      resetActorsBtn: document.getElementById("resetActorsBtn"),
+      snowCanvas: document.getElementById("snowCanvas")
+    };
+
+    // =========================================================================
+    // 4. HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, query) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\(([^)]+)\)/g, '<span class="italic text-muted">($1)</span>');
+      if (!query) return safe;
+      const regex = new RegExp(`(${escapeRegExp(escapeHtml(query))})`, "gi");
+      return safe.replace(regex, '<mark class="search-hit">$1</mark>');
+    }
+
+    function getBadgeStyle(roleId) {
+      const r = ROLE_MAP[roleId];
+      if (!r) return "";
+      return state.theme === "dark"
+        ? `background-color: ${r.darkBg}; color: ${r.darkText};`
+        : `background-color: ${r.badgeBg}; color: ${r.badgeText};`;
+    }
+
+    // =========================================================================
+    // 5. SCROLL REVEAL (IntersectionObserver)
+    // =========================================================================
+    let revealObserver = null;
+    function setupRevealObserver() {
+      if (revealObserver) revealObserver.disconnect();
+      if (!("IntersectionObserver" in window)) {
+        document.querySelectorAll(".reveal-item").forEach(n => n.classList.add("is-visible"));
+        return;
+      }
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -24px 0px", threshold: 0.05 });
+
+      document.querySelectorAll(".reveal-item").forEach(node => revealObserver.observe(node));
+    }
+
+    // =========================================================================
+    // 6. THEME, FONT & SETTINGS SYNC
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.querySelectorAll(".theme-choice-btn").forEach(btn => {
+        const active = btn.dataset.themeChoice === state.theme;
+        btn.style.borderColor = active ? "var(--accent)" : "";
+        btn.style.boxShadow = active ? "0 0 0 2px var(--accent-soft)" : "";
+      });
+    }
+
+    function applyFontSize() {
+      el.scriptContainer.style.fontSize = `${state.fontSize}px`;
+      el.scriptContainer.style.lineHeight = "1.65";
+      el.fontSizeValue.textContent = `${state.fontSize} px`;
+    }
+
+    function syncSnowToggleUI() {
+      el.snowToggleBtn.setAttribute("aria-checked", String(state.snowEnabled));
+      el.snowToggleBtn.style.backgroundColor = state.snowEnabled ? "var(--accent)" : "var(--border-color)";
+      el.snowToggleThumb.style.transform = state.snowEnabled ? "translateX(20px)" : "translateX(0)";
+      el.snowCanvas.style.opacity = state.snowEnabled ? "1" : "0";
+    }
+
+    // =========================================================================
+    // 7. HEADER PILL & FLOATING DOCK SYNC
+    // =========================================================================
+    const MODE_SHORT_LABELS = { all: "Все", cue: "Подсказка", only: "Мои" };
+    const MODE_FULL_LABELS = { all: "Весь текст", cue: "Режим: С подсказкой", only: "Режим: Только мои" };
+
+    function syncControlsUI() {
+      const hasRoles = state.selectedRoles.length > 0;
+
+      // Top Header Role Pill (strictly 1 row)
+      if (!hasRoles) {
+        el.rolePillLabel.textContent = "Роль";
+        el.rolePillDot.style.backgroundColor = "#94a3b8";
+        el.activeModeTag.classList.add("hidden");
+      } else if (state.selectedRoles.length === 1) {
+        const roleId = state.selectedRoles[0];
+        el.rolePillLabel.textContent = roleId;
+        el.rolePillDot.style.backgroundColor = ROLE_MAP[roleId]?.dot || "var(--accent)";
+        el.activeModeTag.classList.toggle("hidden", state.viewMode === "all");
+        el.activeModeTag.textContent = MODE_FULL_LABELS[state.viewMode];
+      } else {
+        el.rolePillLabel.textContent = `Ролей: ${state.selectedRoles.length}`;
+        el.rolePillDot.style.backgroundColor = "var(--accent)";
+        el.activeModeTag.classList.toggle("hidden", state.viewMode === "all");
+        el.activeModeTag.textContent = MODE_FULL_LABELS[state.viewMode];
+      }
+
+      // Settings Modal: Role View Mode buttons
+      el.settingsRoleModeSection.classList.toggle("hidden", !hasRoles);
+      document.querySelectorAll(".mode-choice-btn").forEach(btn => {
+        const active = btn.dataset.modeChoice === state.viewMode;
+        btn.classList.toggle("accent-bg", active);
+        btn.classList.toggle("shadow-sm", active);
+      });
+
+      // Dock Mode visibility
+      el.dockNoRole.classList.toggle("hidden", state.teleprompterOpen || hasRoles);
+      el.dockRehearsal.classList.toggle("hidden", state.teleprompterOpen || !hasRoles);
+      el.dockTeleprompter.classList.toggle("hidden", !state.teleprompterOpen);
+
+      // Dock Rehearsal buttons state
+      el.cycleModeLabel.textContent = MODE_SHORT_LABELS[state.viewMode];
+      el.memoryModeBtn.classList.toggle("accent-bg", state.memoryMode);
+      el.memoryModeBtn.classList.toggle("elevated", !state.memoryMode);
+      el.memoryModeBtn.classList.toggle("border-transparent", state.memoryMode);
+    }
+
+    function updateLineCounter() {
+      const total = state.myLineUids.length;
+      const current = state.currentMyLineIdx >= 0 ? state.currentMyLineIdx + 1 : 0;
+      el.lineCounter.textContent = `${current} / ${total}`;
+    }
+
+    // =========================================================================
+    // 8. RENDER SCRIPT
+    // =========================================================================
+    function renderScript(skipReveal = false) {
+      const hasRoles = state.selectedRoles.length > 0;
+      const roleSet = new Set(state.selectedRoles);
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const allItems = [];
+      SCENES.forEach(s => s.items.forEach(item => allItems.push({ ...item, sceneId: s.id })));
+
+      const visibleUids = new Set();
+      let totalHits = 0;
+
+      allItems.forEach((item, idx) => {
+        const isMine = item.type === "line" && roleSet.has(item.role);
+
+        let passesRole = true;
+        if (hasRoles) {
+          if (state.viewMode === "only") {
+            passesRole = isMine;
+          } else if (state.viewMode === "cue") {
+            let nextLineIsMine = false;
+            for (let j = idx + 1; j < allItems.length; j++) {
+              if (allItems[j].type === "line") {
+                nextLineIsMine = roleSet.has(allItems[j].role);
+                break;
+              }
+            }
+            passesRole = isMine || (item.type === "line" && nextLineIsMine);
+          }
+        }
+
+        let passesSearch = true;
+        if (query) {
+          const hay = `${item.role || ""} ${item.text}`.toLowerCase();
+          passesSearch = hay.includes(query);
+          if (passesSearch && passesRole) {
+            const matches = hay.match(new RegExp(escapeRegExp(query), "g"));
+            totalHits += matches ? matches.length : 1;
+          }
+        }
+
+        if (passesRole && passesSearch) visibleUids.add(item.uid);
+      });
+
+      if (query) {
+        el.searchStatus.classList.remove("hidden");
+        el.searchCount.textContent = `${totalHits}`;
+      } else {
+        el.searchStatus.classList.add("hidden");
+      }
+
+      let html = "";
+      state.myLineUids = [];
+      const revealClass = skipReveal ? "" : "reveal-item";
+
+      SCENES.forEach(scene => {
+        const sceneItems = scene.items.filter(item => visibleUids.has(item.uid));
+        if (sceneItems.length === 0) return;
+
+        html += `<section id="${scene.id}" class="scroll-mt-16">`;
+        html += `
+          <div class="flex items-center gap-3 mb-3 px-0.5">
+            <h2 class="text-xs sm:text-sm font-bold tracking-wide uppercase accent-text">${escapeHtml(scene.title)}</h2>
+            <div class="h-px flex-1 border-t border-theme"></div>
+          </div>
+          <div class="space-y-2.5">
+        `;
+
+        sceneItems.forEach(item => {
+          if (item.type === "direction") {
+            html += `
+              <div id="${item.uid}" class="${revealClass} direction-card rounded-xl px-4 py-2 text-center italic text-xs sm:text-sm">
+                ${highlightText(item.text, state.searchQuery.trim())}
+              </div>
+            `;
+          } else {
+            const isMine = hasRoles && roleSet.has(item.role);
+            if (isMine) state.myLineUids.push(item.uid);
+
+            const isBlurred = isMine && state.memoryMode && !state.revealedUids.has(item.uid);
+            const actorName = state.actors[item.role] || "";
+
+            html += `
+              <article id="${item.uid}" data-uid="${item.uid}" data-mine="${isMine}"
+                class="${revealClass} line-card rounded-2xl p-3.5 sm:p-4 ${isMine ? "is-mine" : ""}">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center flex-wrap gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] sm:text-xs font-bold tracking-wide"
+                      style="${getBadgeStyle(item.role)}">
+                      ${escapeHtml(item.role)}
+                    </span>
+                    ${actorName ? `<span class="text-xs text-muted">${escapeHtml(actorName)}</span>` : ""}
+                  </div>
+                  ${isMine && state.memoryMode ? `<span class="text-[11px] text-muted select-none">${isBlurred ? "Нажмите" : "Открыто"}</span>` : ""}
+                </div>
+                <p class="line-text ${isBlurred ? "memory-blur" : ""}">
+                  ${highlightText(item.text, state.searchQuery.trim())}
+                </p>
+              </article>
+            `;
+          }
+        });
+
+        html += `</div></section>`;
+      });
+
+      el.scriptContainer.innerHTML = html;
+      el.emptyState.classList.toggle("hidden", html.length > 0);
+
+      if (!skipReveal) setupRevealObserver();
+
+      if (state.myLineUids.length === 0) {
+        state.currentMyLineIdx = -1;
+      } else if (state.currentMyLineIdx >= state.myLineUids.length) {
+        state.currentMyLineIdx = 0;
+      }
+      updateLineCounter();
+    }
+
+    function jumpToMyLine(delta) {
+      if (state.myLineUids.length === 0) return;
+      if (state.currentMyLineIdx === -1) {
+        state.currentMyLineIdx = delta > 0 ? 0 : state.myLineUids.length - 1;
+      } else {
+        state.currentMyLineIdx = (state.currentMyLineIdx + delta + state.myLineUids.length) % state.myLineUids.length;
+      }
+      const uid = state.myLineUids[state.currentMyLineIdx];
+      const target = document.getElementById(uid);
+      if (target) {
+        target.classList.add("is-visible");
+        target.classList.remove("pulse-active");
+        void target.offsetWidth; // trigger reflow for pulse restart
+        target.classList.add("pulse-active");
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      updateLineCounter();
+    }
+
+    // =========================================================================
+    // 9. OVERLAYS & LISTS (SCENES, ROLES, ACTORS, SETTINGS)
+    // =========================================================================
+    function openOverlay(node) {
+      node.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeOverlay(node) {
+      node.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+    function closeAllOverlays() {
+      [el.scenesOverlay, el.rolesOverlay, el.settingsOverlay, el.actorsOverlay].forEach(closeOverlay);
+    }
+
+    function renderScenesList() {
+      el.scenesList.innerHTML = SCENES.map((s, i) => `
+        <button type="button" data-scene="${s.id}"
+          class="scene-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98] transition flex items-start gap-2.5 text-sm">
+          <span class="text-xs font-bold accent-text mt-0.5 tabular-nums">${String(i + 1).padStart(2, "0")}</span>
+          <span class="font-medium leading-snug">${escapeHtml(s.title.replace(/^Сцена \d+:\s*/, ""))}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderRolesChecklist() {
+      const selectedSet = new Set(state.selectedRoles);
+      el.rolesChecklist.innerHTML = DEFAULT_ROLES.map(r => {
+        const checked = selectedSet.has(r.id);
+        const actor = state.actors[r.id] || r.defaultActor;
+        return `
+          <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-theme cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" value="${escapeHtml(r.id)}" ${checked ? "checked" : ""}
+                class="role-checkbox w-4 h-4 rounded accent-amber-600 shrink-0" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md text-xs font-bold" style="${getBadgeStyle(r.id)}">${escapeHtml(r.id)}</span>
+                  <span class="text-xs text-muted truncate">${escapeHtml(actor)}</span>
+                </div>
+                <p class="text-[11px] text-muted mt-0.5 truncate">${escapeHtml(r.desc)}</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-muted shrink-0 tabular-nums">${ROLE_LINE_COUNTS[r.id]}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function renderActorsTable() {
+      el.actorsTableBody.innerHTML = DEFAULT_ROLES.map(r => {
+        const actor = state.actors[r.id] || "";
+        return `
+          <tr>
+            <td class="py-2 px-2 align-middle">
+              <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold" style="${getBadgeStyle(r.id)}">${escapeHtml(r.id)}</span>
+              <div class="text-[11px] text-muted sm:hidden mt-0.5">${escapeHtml(r.desc)}</div>
+            </td>
+            <td class="py-2 px-2 text-muted hidden sm:table-cell align-middle">${escapeHtml(r.desc)}</td>
+            <td class="py-2 px-2 text-center font-semibold tabular-nums align-middle">${ROLE_LINE_COUNTS[r.id]}</td>
+            <td class="py-2 px-2 align-middle">
+              <input type="text" data-role-actor="${escapeHtml(r.id)}" value="${escapeHtml(actor)}"
+                placeholder="Имя актёра..."
+                class="actor-input w-full px-2.5 py-1.5 rounded-lg elevated border border-theme text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30" />
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 10. TELEPROMPTER (AUTO-SCROLL)
+    // =========================================================================
+    let isAutoScrolling = false;
+    let lastTs = null;
+    let scrollAcc = 0;
+
+    function setTeleprompterPlaying(playing) {
+      isAutoScrolling = playing;
+      lastTs = null;
+      scrollAcc = 0;
+      el.tpIcon.textContent = playing ? "⏸" : "▶";
+      el.tpLabel.textContent = playing ? "Пауза" : "Старт";
+      if (playing) requestAnimationFrame(teleprompterStep);
+    }
+
+    function openTeleprompter() {
+      state.teleprompterOpen = true;
+      syncControlsUI();
+      setTeleprompterPlaying(true);
+    }
+
+    function closeTeleprompter() {
+      setTeleprompterPlaying(false);
+      state.teleprompterOpen = false;
+      syncControlsUI();
+    }
+
+    function teleprompterStep(ts) {
+      if (!isAutoScrolling) return;
+      if (lastTs !== null) {
+        const dt = (ts - lastTs) / 1000;
+        scrollAcc += Number(el.speedSlider.value) * dt;
+        if (scrollAcc >= 1) {
+          const px = Math.floor(scrollAcc);
+          window.scrollBy(0, px);
+          scrollAcc -= px;
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+          setTeleprompterPlaying(false);
+          return;
+        }
+      }
+      lastTs = ts;
+      requestAnimationFrame(teleprompterStep);
+    }
+
+    // =========================================================================
+    // 11. DELICATE CHRISTMAS SNOW (LIGHTWEIGHT CANVAS)
+    // =========================================================================
+    const ctx = el.snowCanvas.getContext("2d");
+    let flakes = [];
+    let snowRaf = null;
+
+    function initSnow() {
+      el.snowCanvas.width = window.innerWidth;
+      el.snowCanvas.height = window.innerHeight;
+      const count = Math.min(36, Math.max(16, Math.floor(window.innerWidth / 32)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * el.snowCanvas.width,
+        y: Math.random() * el.snowCanvas.height,
+        r: 1.2 + Math.random() * 2.1,
+        vy: 0.25 + Math.random() * 0.55,
+        vx: -0.18 + Math.random() * 0.36,
+        a: 0.14 + Math.random() * 0.22
+      }));
+    }
+
+    function animateSnow() {
+      if (!state.snowEnabled) {
+        ctx.clearRect(0, 0, el.snowCanvas.width, el.snowCanvas.height);
+        snowRaf = null;
+        return;
+      }
+      ctx.clearRect(0, 0, el.snowCanvas.width, el.snowCanvas.height);
+      const rgb = getComputedStyle(document.documentElement).getPropertyValue("--snow-color").trim() || "168, 146, 114";
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.012) * 0.18;
+        if (f.y > el.snowCanvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * el.snowCanvas.width;
+        }
+        if (f.x > el.snowCanvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = el.snowCanvas.width + 5;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${f.a})`;
+        ctx.fill();
+      }
+      snowRaf = requestAnimationFrame(animateSnow);
+    }
+
+    function startSnowIfNeeded() {
+      if (state.snowEnabled && !snowRaf) {
+        snowRaf = requestAnimationFrame(animateSnow);
+      }
+    }
+
+    window.addEventListener("resize", initSnow);
+
+    // =========================================================================
+    // 12. EVENT LISTENERS
+    // =========================================================================
+    // Search toggle
+    function toggleSearch(forceState) {
+      state.searchOpen = forceState !== undefined ? forceState : !state.searchOpen;
+      el.searchDrawer.classList.toggle("is-open", state.searchOpen);
+      if (state.searchOpen) {
+        setTimeout(() => el.searchInput.focus(), 180);
+      }
+    }
+    el.toggleSearchBtn.addEventListener("click", () => toggleSearch());
+    el.closeSearchBtn.addEventListener("click", () => toggleSearch(false));
+    el.searchInput.addEventListener("input", e => {
+      state.searchQuery = e.target.value;
+      renderScript(true);
+    });
+    el.clearSearchBtn.addEventListener("click", () => {
+      el.searchInput.value = "";
+      state.searchQuery = "";
+      renderScript(true);
+      el.searchInput.focus();
+    });
+
+    // Scenes Drawer
+    el.openScenesBtn.addEventListener("click", () => openOverlay(el.scenesOverlay));
+    el.closeScenesBtn.addEventListener("click", () => closeOverlay(el.scenesOverlay));
+    el.scenesOverlay.addEventListener("click", e => { if (e.target === el.scenesOverlay) closeOverlay(el.scenesOverlay); });
+    el.scenesList.addEventListener("click", e => {
+      const btn = e.target.closest(".scene-nav-btn");
+      if (!btn) return;
+      const target = document.getElementById(btn.dataset.scene);
+      closeOverlay(el.scenesOverlay);
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    });
+
+    // Role Picker
+    const openRoles = () => {
+      renderRolesChecklist();
+      openOverlay(el.rolesOverlay);
+    };
+    el.openRolesBtn.addEventListener("click", openRoles);
+    el.dockSelectRolePrompt.addEventListener("click", openRoles);
+    el.closeRolesBtn.addEventListener("click", () => closeOverlay(el.rolesOverlay));
+    el.rolesOverlay.addEventListener("click", e => { if (e.target === el.rolesOverlay) closeOverlay(el.rolesOverlay); });
+    el.clearRolesModalBtn.addEventListener("click", () => {
+      el.rolesChecklist.querySelectorAll(".role-checkbox").forEach(cb => (cb.checked = false));
+    });
+    el.applyRolesBtn.addEventListener("click", () => {
+      state.selectedRoles = Array.from(el.rolesChecklist.querySelectorAll(".role-checkbox:checked")).map(cb => cb.value);
+      state.currentMyLineIdx = -1;
+      state.revealedUids.clear();
+      saveState();
+      syncControlsUI();
+      renderScript(true);
+      closeOverlay(el.rolesOverlay);
+    });
+
+    // Settings Sheet
+    el.openSettingsBtn.addEventListener("click", () => openOverlay(el.settingsOverlay));
+    el.closeSettingsBtn.addEventListener("click", () => closeOverlay(el.settingsOverlay));
+    el.settingsOverlay.addEventListener("click", e => { if (e.target === el.settingsOverlay) closeOverlay(el.settingsOverlay); });
+
+    el.fontDecBtn.addEventListener("click", () => {
+      state.fontSize = Math.max(13, state.fontSize - 1);
+      applyFontSize();
+      saveState();
+    });
+    el.fontResetBtn.addEventListener("click", () => {
+      state.fontSize = 17;
+      applyFontSize();
+      saveState();
+    });
+    el.fontIncBtn.addEventListener("click", () => {
+      state.fontSize = Math.min(26, state.fontSize + 1);
+      applyFontSize();
+      saveState();
+    });
+
+    document.querySelectorAll(".theme-choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.theme = btn.dataset.themeChoice;
+        applyTheme();
+        saveState();
+        renderScript(true);
+      });
+    });
+
+    document.querySelectorAll(".mode-choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.viewMode = btn.dataset.modeChoice;
+        state.currentMyLineIdx = -1;
+        saveState();
+        syncControlsUI();
+        renderScript(true);
+      });
+    });
+
+    el.snowToggleBtn.addEventListener("click", () => {
+      state.snowEnabled = !state.snowEnabled;
+      syncSnowToggleUI();
+      saveState();
+      startSnowIfNeeded();
+    });
+
+    // Actors Table Sheet
+    el.openActorsBtn.addEventListener("click", () => {
+      renderActorsTable();
+      openOverlay(el.actorsOverlay);
+    });
+    el.closeActorsBtn.addEventListener("click", () => closeOverlay(el.actorsOverlay));
+    el.closeActorsFooterBtn.addEventListener("click", () => closeOverlay(el.actorsOverlay));
+    el.actorsOverlay.addEventListener("click", e => { if (e.target === el.actorsOverlay) closeOverlay(el.actorsOverlay); });
+    el.actorsTableBody.addEventListener("input", e => {
+      const input = e.target.closest(".actor-input");
+      if (!input) return;
+      state.actors[input.dataset.roleActor] = input.value;
+      saveState();
+      renderScript(true);
+    });
+    el.resetActorsBtn.addEventListener("click", () => {
+      DEFAULT_ROLES.forEach(r => (state.actors[r.id] = r.defaultActor));
+      saveState();
+      renderActorsTable();
+      renderScript(true);
+    });
+
+    // Floating Dock Rehearsal Controls
+    el.prevLineBtn.addEventListener("click", () => jumpToMyLine(-1));
+    el.nextLineBtn.addEventListener("click", () => jumpToMyLine(1));
+
+    el.memoryModeBtn.addEventListener("click", () => {
+      state.memoryMode = !state.memoryMode;
+      state.revealedUids.clear();
+      saveState();
+      syncControlsUI();
+      renderScript(true);
+    });
+
+    el.cycleModeBtn.addEventListener("click", () => {
+      const order = ["all", "cue", "only"];
+      state.viewMode = order[(order.indexOf(state.viewMode) + 1) % order.length];
+      state.currentMyLineIdx = -1;
+      saveState();
+      syncControlsUI();
+      renderScript(true);
+    });
+
+    // Tap to reveal/hide blurred line in memory mode
+    el.scriptContainer.addEventListener("click", e => {
+      if (!state.memoryMode) return;
+      const card = e.target.closest(".line-card[data-mine='true']");
+      if (!card) return;
+      const uid = card.dataset.uid;
+      const textEl = card.querySelector(".line-text");
+      if (state.revealedUids.has(uid)) {
+        state.revealedUids.delete(uid);
+        textEl?.classList.add("memory-blur");
+      } else {
+        state.revealedUids.add(uid);
+        textEl?.classList.remove("memory-blur");
+      }
+      const hint = card.querySelector("span.select-none");
+      if (hint) hint.textContent = state.revealedUids.has(uid) ? "Открыто" : "Нажмите";
+    });
+
+    // Teleprompter Dock Triggers
+    el.openTeleprompterFromIdleBtn.addEventListener("click", openTeleprompter);
+    el.openTeleprompterFromRehearsalBtn.addEventListener("click", openTeleprompter);
+    el.teleprompterBackBtn.addEventListener("click", closeTeleprompter);
+    el.teleprompterPlayPauseBtn.addEventListener("click", () => setTeleprompterPlaying(!isAutoScrolling));
+
+    // Scroll Progress & Back-to-Top
+    window.addEventListener("scroll", () => {
+      const top = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+      el.progressBar.style.width = `${pct}%`;
+      el.backToTopBtn.classList.toggle("is-visible", top > 320);
+    }, { passive: true });
+
+    el.backToTopBtn.addEventListener("click", () => {
+      if (isAutoScrolling) setTeleprompterPlaying(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Escape closes modals/drawers
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeAllOverlays();
+        if (state.searchOpen) toggleSearch(false);
+      }
+    });
+
+    // =========================================================================
+    // 13. INITIALIZATION
+    // =========================================================================
+    applyTheme();
+    applyFontSize();
+    syncSnowToggleUI();
+    renderScenesList();
+    syncControlsUI();
+    renderScript(false);
+    initSnow();
+    startSnowIfNeeded();
+  </script>
+</body>
+</html>
